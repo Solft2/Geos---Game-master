@@ -12,25 +12,19 @@ var pending_pickup: Area2D = null
 
 
 func _ready() -> void:
-	$Player.scan_message.connect(_on_scan_message)
 	$Player.material_collected.connect(_on_material_collected)
 	$Player.lives_changed.connect(_on_player_lives_changed)
 	$CountdownTimer.timeout.connect(_on_countdown_timeout)
 
 	$Exit.body_entered.connect(_on_exit_body_entered)
-	$Hazard.body_entered.connect(_on_hazard_body_entered)
 	$HUD/PickupDialog/ConfirmButton.pressed.connect(_on_pickup_confirmed)
 	$HUD/PickupDialog/CancelButton.pressed.connect(_on_pickup_canceled)
 
 	_on_player_lives_changed($Player.lives)
 	$CountdownTimer.start()
 	_update_countdown_display()
-	$HUD/ScanPanel/ScanLabel.text = (
-		"GEOS SCAN\nAproxime-se de um material e pressione Z."
-	)
-
 	hide_pickup_dialog()
-	update_inventory()
+	update_objective_display()
 
 
 func _process(_delta: float) -> void:
@@ -55,10 +49,6 @@ func _on_countdown_timeout() -> void:
 	_update_countdown_display()
 
 
-func _on_scan_message(message: String) -> void:
-	$HUD/ScanPanel/ScanLabel.text = message
-
-
 func _on_player_lives_changed(lives: int) -> void:
 	var hearts := ""
 
@@ -71,17 +61,12 @@ func _on_player_lives_changed(lives: int) -> void:
 		$HUD/CountdownLabel.text = "0:00"
 
 
-func _on_hazard_body_entered(body: Node2D) -> void:
-	if body == $Player:
-		$Player.take_damage()
-
-
 func _on_material_collected(item_name: String) -> void:
 	collected_items[item_name] = (
 		collected_items.get(item_name, 0) + 1
 	)
 
-	update_inventory()
+	update_objective_display()
 
 
 func show_pickup_dialog(item: Area2D) -> void:
@@ -99,9 +84,6 @@ func show_pickup_dialog(item: Area2D) -> void:
 		+ "Informacao cientifica: " + item.scientific_info + "\n\n"
 		+ "Uso na capsula: " + item.repair_info
 	)
-	$HUD/ScanPanel/ScanLabel.text = (
-        "GEOS: Material identificado. Confirme a coleta."
-	)
 
 
 func hide_pickup_dialog() -> void:
@@ -116,23 +98,10 @@ func _on_pickup_confirmed() -> void:
 
 
 func _on_pickup_canceled() -> void:
-	$HUD/ScanPanel/ScanLabel.text = (
-        "Coleta cancelada. Continue explorando."
-	)
 	hide_pickup_dialog()
 
 
-func update_inventory() -> void:
-	var inventory_text := "MATERIAIS COLETADOS\n"
-
-	for item_name in collected_items:
-		inventory_text += (
-			item_name + ": "
-			+ str(collected_items[item_name]) + "\n"
-		)
-
-	$HUD/InventoryLabel.text = inventory_text
-
+func update_objective_display() -> void:
 	var objective_complete := true
 
 	for item_name in required_items:
@@ -140,13 +109,16 @@ func update_inventory() -> void:
 			objective_complete = false
 
 	if objective_complete:
-		$HUD/ObjectiveLabel.text = (
-			"OBJETIVO: Ferro e niquel coletados! "
-			+ "Encontre a saida."
+		$HUD/ScanPanel/ScanLabel.text = (
+			"Materiais coletados com sucesso!! "
+			+ "Volte para a nave depressa."
 		)
 	else:
-		$HUD/ObjectiveLabel.text = (
-			"OBJETIVO: Colete 1 ferro e 1 niquel."
+		$HUD/ScanPanel/ScanLabel.text = (
+			"Objetivo: Coletar "
+			+ str(collected_items.get("Ferro", 0)) + "/1 Ferro\n"
+			+ "Coletar " + str(collected_items.get("Níquel", 0))
+			+ "/1 Níquel"
 		)
 
 
@@ -161,14 +133,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 			objective_complete = false
 
 	if objective_complete:
-		$HUD/ObjectiveLabel.text = (
-			"FASE CONCLUIDA! Capsula pronta para o reparo."
-		)
 		$HUD/ScanPanel/ScanLabel.text = (
-			"GEOS: Amostras registradas. "
-			+ "Prepare-se para explorar o manto!"
-		)
-	else:
-		$HUD/ScanPanel/ScanLabel.text = (
-			"Ainda faltam materiais para completar a missao."
+			"Materiais coletados com sucesso!! "
+			+ "Volte para a nave depressa."
 		)

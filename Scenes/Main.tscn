@@ -1,8 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/material.gd" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Backgrounds/Caverna Vulcânica em Pixel Art.png" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Rocks/Rock Pile 4 - ORANGE - BIG.PNG" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/TileSets/Tileset_Stones_32x32.png" id="6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Exit"]
 size = Vector2(80, 120)
@@ -19,11 +22,29 @@ size = Vector2(130, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_LargePlatform"]
 size = Vector2(220, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_Hazard"]
-size = Vector2(220, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_StonePlatform"]
+atlas = ExtResource("6")
+region = Rect2(232, 0, 96, 32)
+filter_clip = true
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
 
 [node name="CountdownTimer" type="Timer" parent="."]
 wait_time = 60.0
@@ -44,12 +65,11 @@ repair_info = "Útil para reforçar a estrutura e os circuitos da cápsula."
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FerroItem"]
 shape = SubResource("CircleShape2D_Item")
 
-[node name="Body" type="ColorRect" parent="FerroItem"]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0.2, 0.8, 0.25, 1)
+[node name="Body" type="Sprite2D" parent="FerroItem"]
+position = Vector2(0, 31)
+texture = ExtResource("5")
+scale = Vector2(1, 1)
+texture_filter = 1
 
 [node name="NichelItem" type="Area2D" parent="."]
 position = Vector2(520, 450)
@@ -63,12 +83,11 @@ repair_info = "Útil para reforçar ligas e conexões do sistema de reparo."
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NichelItem"]
 shape = SubResource("CircleShape2D_Item")
 
-[node name="Body" type="ColorRect" parent="NichelItem"]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0.2, 0.8, 0.25, 1)
+[node name="Body" type="Sprite2D" parent="NichelItem"]
+position = Vector2(0, 31)
+texture = ExtResource("5")
+scale = Vector2(1, 1)
+texture_filter = 1
 
 [node name="AcoItem" type="Area2D" parent="."]
 position = Vector2(650, 380)
@@ -84,12 +103,11 @@ repair_info = "Pode ser usado para reforçar estruturas da cápsula."
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AcoItem"]
 shape = SubResource("CircleShape2D_Item")
 
-[node name="Body" type="ColorRect" parent="AcoItem"]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0.9, 0.2, 0.2, 1)
+[node name="Body" type="Sprite2D" parent="AcoItem"]
+position = Vector2(0, 11)
+texture = ExtResource("5")
+scale = Vector2(1, 1)
+texture_filter = 1
 
 [node name="VidroItem" type="Area2D" parent="."]
 position = Vector2(900, 310)
@@ -105,12 +123,11 @@ repair_info = "Não é necessário para o reparo da cápsula."
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VidroItem"]
 shape = SubResource("CircleShape2D_Item")
 
-[node name="Body" type="ColorRect" parent="VidroItem"]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0.9, 0.2, 0.2, 1)
+[node name="Body" type="Sprite2D" parent="VidroItem"]
+position = Vector2(0, 11)
+texture = ExtResource("5")
+scale = Vector2(1, 1)
+texture_filter = 1
 
 [node name="NaveItem" type="Area2D" parent="."]
 position = Vector2(300, 450)
@@ -126,12 +143,11 @@ repair_info = "Pode ajudar a identificar ou substituir uma parte danificada da n
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NaveItem"]
 shape = SubResource("CircleShape2D_Item")
 
-[node name="Body" type="ColorRect" parent="NaveItem"]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-color = Color(0.9, 0.2, 0.2, 1)
+[node name="Body" type="Sprite2D" parent="NaveItem"]
+position = Vector2(0, 31)
+texture = ExtResource("5")
+scale = Vector2(1, 1)
+texture_filter = 1
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -174,23 +190,7 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = -10.0
-text = "GEOS SCAN\nAproxime-se de um material e pressione Z."
-autowrap_mode = 3
-
-[node name="InventoryLabel" type="Label" parent="HUD"]
-offset_left = 10.0
-offset_top = 170.0
-offset_right = 260.0
-offset_bottom = 320.0
-text = "MATERIAIS COLETADOS\n"
-autowrap_mode = 3
-
-[node name="ObjectiveLabel" type="Label" parent="HUD"]
-offset_left = 10.0
-offset_top = 330.0
-offset_right = 360.0
-offset_bottom = 420.0
-text = "OBJETIVO: Colete 1 ferro e 1 niquel."
+text = "Objetivo: Coletar 0/1 Ferro\nColetar 0/1 Níquel"
 autowrap_mode = 3
 
 [node name="PickupDialog" type="Panel" parent="HUD"]
@@ -263,12 +263,33 @@ position = Vector2(500, 420)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SmallPlatform1"]
 shape = SubResource("RectangleShape2D_SmallPlatform")
 
-[node name="ColorRect" type="ColorRect" parent="SmallPlatform1"]
+[node name="StoneVisual" type="TextureRect" parent="SmallPlatform1"]
 offset_left = -65.0
 offset_top = -10.0
 offset_right = 65.0
-offset_bottom = 10.0
-color = Color(0.45, 0.55, 0.65, 1)
+offset_bottom = 22.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_StonePlatform")
+expand_mode = 1
+stretch_mode = 1
+texture_filter = 1
+
+[node name="ApproachPlatform" type="StaticBody2D" parent="."]
+position = Vector2(350, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ApproachPlatform"]
+shape = SubResource("RectangleShape2D_SmallPlatform")
+
+[node name="StoneVisual" type="TextureRect" parent="ApproachPlatform"]
+offset_left = -65.0
+offset_top = -10.0
+offset_right = 65.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_StonePlatform")
+expand_mode = 1
+stretch_mode = 1
+texture_filter = 1
 
 [node name="SmallPlatform2" type="StaticBody2D" parent="."]
 position = Vector2(650, 420)
@@ -276,12 +297,33 @@ position = Vector2(650, 420)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SmallPlatform2"]
 shape = SubResource("RectangleShape2D_SmallPlatform")
 
-[node name="ColorRect" type="ColorRect" parent="SmallPlatform2"]
+[node name="StoneVisual" type="TextureRect" parent="SmallPlatform2"]
 offset_left = -65.0
 offset_top = -10.0
 offset_right = 65.0
-offset_bottom = 10.0
-color = Color(0.45, 0.55, 0.65, 1)
+offset_bottom = 22.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_StonePlatform")
+expand_mode = 1
+stretch_mode = 1
+texture_filter = 1
+
+[node name="HazardCrossingPlatform" type="StaticBody2D" parent="."]
+position = Vector2(760, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardCrossingPlatform"]
+shape = SubResource("RectangleShape2D_SmallPlatform")
+
+[node name="StoneVisual" type="TextureRect" parent="HazardCrossingPlatform"]
+offset_left = -65.0
+offset_top = -10.0
+offset_right = 65.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_StonePlatform")
+expand_mode = 1
+stretch_mode = 1
+texture_filter = 1
 
 [node name="LargePlatform" type="StaticBody2D" parent="."]
 position = Vector2(900, 350)
@@ -289,12 +331,33 @@ position = Vector2(900, 350)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LargePlatform"]
 shape = SubResource("RectangleShape2D_LargePlatform")
 
-[node name="ColorRect" type="ColorRect" parent="LargePlatform"]
+[node name="StoneVisual" type="TextureRect" parent="LargePlatform"]
 offset_left = -110.0
 offset_top = -10.0
 offset_right = 110.0
-offset_bottom = 10.0
-color = Color(0.45, 0.55, 0.65, 1)
+offset_bottom = 22.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_StonePlatform")
+expand_mode = 1
+stretch_mode = 1
+texture_filter = 1
+
+[node name="ExitApproachPlatform" type="StaticBody2D" parent="."]
+position = Vector2(1080, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitApproachPlatform"]
+shape = SubResource("RectangleShape2D_SmallPlatform")
+
+[node name="StoneVisual" type="TextureRect" parent="ExitApproachPlatform"]
+offset_left = -65.0
+offset_top = -10.0
+offset_right = 65.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_StonePlatform")
+expand_mode = 1
+stretch_mode = 1
+texture_filter = 1
 
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(0, 500)
@@ -309,16 +372,3 @@ offset_top = 0.0
 offset_right = 1280.0
 offset_bottom = 40.0
 color = Color(0.2, 0.4, 0.2, 1)
-
-[node name="Hazard" type="Area2D" parent="."]
-position = Vector2(900, 480)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
-shape = SubResource("RectangleShape2D_Hazard")
-
-[node name="ColorRect" type="ColorRect" parent="Hazard"]
-offset_left = -110.0
-offset_top = 0.0
-offset_right = 110.0
-offset_bottom = 40.0
-color = Color(0.9, 0.08, 0.08, 1)
