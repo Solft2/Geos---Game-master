@@ -19,12 +19,27 @@ func _ready() -> void:
 	$Exit.body_entered.connect(_on_exit_body_entered)
 	$HUD/PickupDialog/ConfirmButton.pressed.connect(_on_pickup_confirmed)
 	$HUD/PickupDialog/CancelButton.pressed.connect(_on_pickup_canceled)
+	$Introduction/CenterContainer/Dialog/Content/StartButton.pressed.connect(
+		_on_introduction_dismissed
+	)
+	$RepairPrompt/Overlay/CenterContainer/Dialog/Content/Actions/YesButton.pressed.connect(
+		_on_repair_confirmed
+	)
+	$RepairPrompt/Overlay/CenterContainer/Dialog/Content/Actions/NoButton.pressed.connect(
+		_on_repair_canceled
+	)
 
 	_on_player_lives_changed($Player.lives)
 	$CountdownTimer.start()
 	_update_countdown_display()
 	hide_pickup_dialog()
 	update_objective_display()
+	get_tree().paused = true
+
+
+func _on_introduction_dismissed() -> void:
+	$Introduction.hide()
+	get_tree().paused = false
 
 
 func _process(_delta: float) -> void:
@@ -102,13 +117,7 @@ func _on_pickup_canceled() -> void:
 
 
 func update_objective_display() -> void:
-	var objective_complete := true
-
-	for item_name in required_items:
-		if collected_items.get(item_name, 0) < required_items[item_name]:
-			objective_complete = false
-
-	if objective_complete:
+	if _has_required_items():
 		$HUD/ScanPanel/ScanLabel.text = (
 			"Materiais coletados com sucesso!! "
 			+ "Volte para a nave depressa."
@@ -122,18 +131,29 @@ func update_objective_display() -> void:
 		)
 
 
+func _has_required_items() -> bool:
+	for item_name in required_items:
+		if collected_items.get(item_name, 0) < required_items[item_name]:
+			return false
+
+	return true
+
+
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body != $Player:
 		return
 
-	var objective_complete := true
+	if _has_required_items():
+		$RepairPrompt/Overlay.show()
+		get_tree().paused = true
 
-	for item_name in required_items:
-		if collected_items.get(item_name, 0) < required_items[item_name]:
-			objective_complete = false
 
-	if objective_complete:
-		$HUD/ScanPanel/ScanLabel.text = (
-			"Materiais coletados com sucesso!! "
-			+ "Volte para a nave depressa."
-		)
+func _on_repair_confirmed() -> void:
+	$RepairPrompt/Overlay.hide()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/Menu.tscn")
+
+
+func _on_repair_canceled() -> void:
+	$RepairPrompt/Overlay.hide()
+	get_tree().paused = false
