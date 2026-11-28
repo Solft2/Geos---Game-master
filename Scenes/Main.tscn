@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2"]
@@ -6,12 +6,16 @@
 [ext_resource type="Texture2D" path="res://Assets/Backgrounds/Caverna Vulcânica em Pixel Art.png" id="4"]
 [ext_resource type="Texture2D" path="res://Assets/Sprites/Rocks/Rock Pile 4 - ORANGE - BIG.PNG" id="5"]
 [ext_resource type="Texture2D" path="res://Assets/TileSets/Tileset_Stones_32x32.png" id="6"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/space/rocket_landed.png" id="7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Exit"]
-size = Vector2(80, 120)
+size = Vector2(100, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ExitSolid"]
+size = Vector2(50, 140)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Ground"]
-size = Vector2(1400, 40)
+size = Vector2(1280, 20)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_Item"]
 radius = 16.0
@@ -21,6 +25,9 @@ size = Vector2(130, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_LargePlatform"]
 size = Vector2(220, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_MapBorder"]
+size = Vector2(40, 1200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_StonePlatform"]
 atlas = ExtResource("6")
@@ -57,9 +64,9 @@ position = Vector2(180, 460)
 position = Vector2(1100, 450)
 script = ExtResource("3")
 item_name = "Ferro"
-material_id = 1
+material_id = 22
 info_box_color = Color(1, 0, 0, 1)
-scientific_info = "O ferro é um metal abundante e muito importante na estrutura da cápsula."
+scientific_info = "\n\nDCPPM\n\n1 — 2 — 4 — 8 — ?\n\nID 01: 13 | ID 02: 15\n\n■, ◆, ▲, ▰\n\nComposto principalmente por ferro (Fe); baixo teor de carbono."
 repair_info = "Útil para reforçar a estrutura e os circuitos da cápsula."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FerroItem"]
@@ -77,7 +84,7 @@ script = ExtResource("3")
 item_name = "Níquel"
 material_id = 2
 info_box_color = Color(0, 0.15, 1, 1)
-scientific_info = "O níquel ajuda em resistência e endurecimento de materiais metálicos."
+scientific_info = "OJRVFM\n\n2--6--10--14--?\n\nID 01: 18 | ID 02: 21\n\nFERRO, COBRE, VIDRO, AR\n\nMetal prateado; usado em ligas metálicas; aumenta a resistência à corrosão."
 repair_info = "Útil para reforçar ligas e conexões do sistema de reparo."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NichelItem"]
@@ -97,7 +104,7 @@ material_id = 3
 info_box_color = Color(1, 0, 0, 1)
 useful_for_repair = true
 makes_sense_in_core = true
-scientific_info = "O aço é uma liga metálica formada principalmente por ferro e carbono."
+scientific_info = "\nYAM\n\n2 — 4 — 8 — 16 — ?\n\nID 01: 24 | ID 02: 30\n\n■, ▲, ◆, ▰\n\nLiga metálica composta principalmente por ferro e carbono."
 repair_info = "Pode ser usado para reforçar estruturas da cápsula."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AcoItem"]
@@ -117,7 +124,7 @@ material_id = 4
 info_box_color = Color(1, 0, 0, 1)
 useful_for_repair = false
 makes_sense_in_core = false
-scientific_info = "O vidro é feito principalmente de sílica e pode ser transparente."
+scientific_info = "\nTGBPM\n\n3 — 6 — 12 — 24 — ?\n\nID 01: 17 | ID 02: 19\n\n▲, ■, ◆, ▰\n\nComposto principalmente por sílica (SiO₂); sólido e geralmente transparente."
 repair_info = "Não é necessário para o reparo da cápsula."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VidroItem"]
@@ -137,7 +144,7 @@ material_id = 5
 info_box_color = Color(0, 0.15, 1, 1)
 useful_for_repair = true
 makes_sense_in_core = false
-scientific_info = "Este fragmento pertence à cápsula exploradora."
+scientific_info = "QMBTUJDP\n\n3 — 7 — 11 — 15 — ?\n\nID 01: 12 | ID 02: 25\n\nPEDRA, METAL, ROCHA, SOL\n\nMoldável; baixa condutividade elétrica; composto por polímeros."
 repair_info = "Pode ajudar a identificar ou substituir uma parte danificada da nave."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NaveItem"]
@@ -195,53 +202,67 @@ autowrap_mode = 3
 
 [node name="PickupDialog" type="Panel" parent="HUD"]
 visible = false
+process_mode = 3
 modulate = Color(1, 1, 1, 1)
-offset_left = 220.0
-offset_top = 120.0
-offset_right = 1060.0
-offset_bottom = 420.0
+offset_left = 282.0
+offset_top = 128.0
+offset_right = 870.0
+offset_bottom = 520.0
 
 [node name="TitleLabel" type="Label" parent="HUD/PickupDialog"]
 layout_mode = 1
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 820.0
+offset_right = 720.0
 offset_bottom = 60.0
 text = "Coletar material?"
 
 [node name="DetailsLabel" type="Label" parent="HUD/PickupDialog"]
 layout_mode = 1
 offset_left = 20.0
-offset_top = 70.0
-offset_right = 820.0
-offset_bottom = 225.0
+offset_top = 20.0
+offset_right = 568.0
+offset_bottom = 300.0
 text = "Informacoes do material apareceram aqui."
 autowrap_mode = 3
 
 [node name="ConfirmButton" type="Button" parent="HUD/PickupDialog"]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 240.0
-offset_right = 160.0
-offset_bottom = 290.0
+offset_left = 144.0
+offset_top = 320.0
+offset_right = 284.0
+offset_bottom = 370.0
 text = "Confirmar"
 
 [node name="CancelButton" type="Button" parent="HUD/PickupDialog"]
 layout_mode = 0
-offset_left = 180.0
-offset_top = 240.0
-offset_right = 320.0
-offset_bottom = 290.0
+offset_left = 304.0
+offset_top = 320.0
+offset_right = 444.0
+offset_bottom = 370.0
 text = "Cancelar"
+
+[node name="IdBadge" type="PanelContainer" parent="HUD/PickupDialog"]
+offset_left = 740.0
+offset_top = 10.0
+offset_right = 820.0
+offset_bottom = 90.0
+
+[node name="BadgeLabel" type="Label" parent="HUD/PickupDialog/IdBadge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "abacate"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MaterialIdLabel" type="Label" parent="HUD/PickupDialog"]
 layout_mode = 0
-offset_left = 740.0
+offset_left = 20.0
 offset_top = 245.0
-offset_right = 820.0
+offset_right = 100.0
 offset_bottom = 285.0
-text = "ID: 1"
-horizontal_alignment = 2
+text = "ID: 22"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Exit" type="Area2D" parent="."]
@@ -250,12 +271,17 @@ position = Vector2(80, 440)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
 shape = SubResource("RectangleShape2D_Exit")
 
-[node name="ColorRect" type="ColorRect" parent="Exit"]
-offset_left = -40.0
-offset_top = -60.0
-offset_right = 40.0
-offset_bottom = 60.0
-color = Color(0.5, 0.5, 1, 1)
+[node name="Rocket" type="Sprite2D" parent="Exit"]
+position = Vector2(0, -18)
+texture = ExtResource("7")
+scale = Vector2(0.4, 0.4)
+texture_filter = 1
+
+[node name="ExitSolid" type="StaticBody2D" parent="."]
+position = Vector2(80, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitSolid"]
+shape = SubResource("RectangleShape2D_ExitSolid")
 
 [node name="SmallPlatform1" type="StaticBody2D" parent="."]
 position = Vector2(500, 420)
@@ -265,9 +291,9 @@ shape = SubResource("RectangleShape2D_SmallPlatform")
 
 [node name="StoneVisual" type="TextureRect" parent="SmallPlatform1"]
 offset_left = -65.0
-offset_top = -10.0
+offset_top = -12.0
 offset_right = 65.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
@@ -282,9 +308,9 @@ shape = SubResource("RectangleShape2D_SmallPlatform")
 
 [node name="StoneVisual" type="TextureRect" parent="ApproachPlatform"]
 offset_left = -65.0
-offset_top = -10.0
+offset_top = -12.0
 offset_right = 65.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
@@ -299,9 +325,9 @@ shape = SubResource("RectangleShape2D_SmallPlatform")
 
 [node name="StoneVisual" type="TextureRect" parent="SmallPlatform2"]
 offset_left = -65.0
-offset_top = -10.0
+offset_top = -12.0
 offset_right = 65.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
@@ -316,9 +342,9 @@ shape = SubResource("RectangleShape2D_SmallPlatform")
 
 [node name="StoneVisual" type="TextureRect" parent="HazardCrossingPlatform"]
 offset_left = -65.0
-offset_top = -10.0
+offset_top = -12.0
 offset_right = 65.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
@@ -333,9 +359,9 @@ shape = SubResource("RectangleShape2D_LargePlatform")
 
 [node name="StoneVisual" type="TextureRect" parent="LargePlatform"]
 offset_left = -110.0
-offset_top = -10.0
+offset_top = -12.0
 offset_right = 110.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
@@ -350,9 +376,9 @@ shape = SubResource("RectangleShape2D_SmallPlatform")
 
 [node name="StoneVisual" type="TextureRect" parent="ExitApproachPlatform"]
 offset_left = -65.0
-offset_top = -10.0
+offset_top = -12.0
 offset_right = 65.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
@@ -363,19 +389,31 @@ texture_filter = 1
 position = Vector2(0, 500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
-position = Vector2(640, 0)
+position = Vector2(640, 10)
 shape = SubResource("RectangleShape2D_Ground")
 
 [node name="StoneVisual" type="TextureRect" parent="Ground"]
 offset_left = 0.0
-offset_top = 0.0
+offset_top = -2.0
 offset_right = 1280.0
-offset_bottom = 40.0
+offset_bottom = 38.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_StonePlatform")
 expand_mode = 1
 stretch_mode = 1
 texture_filter = 1
+
+[node name="LeftMapBorder" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftMapBorder"]
+shape = SubResource("RectangleShape2D_MapBorder")
+
+[node name="RightMapBorder" type="StaticBody2D" parent="."]
+position = Vector2(1152, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightMapBorder"]
+shape = SubResource("RectangleShape2D_MapBorder")
 
 [node name="Introduction" type="CanvasLayer" parent="."]
 layer = 2
@@ -475,3 +513,58 @@ text = "Sim"
 custom_minimum_size = Vector2(120, 48)
 layout_mode = 2
 text = "Não"
+
+[node name="GameOver" type="CanvasLayer" parent="."]
+layer = 4
+process_mode = 3
+
+[node name="Overlay" type="Control" parent="GameOver"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="GameOver/Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOver/Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" type="PanelContainer" parent="GameOver/Overlay/CenterContainer"]
+custom_minimum_size = Vector2(480, 220)
+
+[node name="Content" type="VBoxContainer" parent="GameOver/Overlay/CenterContainer/Dialog"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Message" type="Label" parent="GameOver/Overlay/CenterContainer/Dialog/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Você perdeu todas as vidas!"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="GameOver/Overlay/CenterContainer/Dialog/Content"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOver/Overlay/CenterContainer/Dialog/Content/Actions"]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+text = "Reiniciar fase"
+
+[node name="MenuButton" type="Button" parent="GameOver/Overlay/CenterContainer/Dialog/Content/Actions"]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+text = "Tela inicial"

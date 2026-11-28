@@ -28,11 +28,16 @@ func _ready() -> void:
 	$RepairPrompt/Overlay/CenterContainer/Dialog/Content/Actions/NoButton.pressed.connect(
 		_on_repair_canceled
 	)
+	$GameOver/Overlay/CenterContainer/Dialog/Content/Actions/RestartButton.pressed.connect(
+		_on_game_over_restart_pressed
+	)
+	$GameOver/Overlay/CenterContainer/Dialog/Content/Actions/MenuButton.pressed.connect(
+		_on_game_over_menu_pressed
+	)
 
 	_on_player_lives_changed($Player.lives)
 	$CountdownTimer.start()
 	_update_countdown_display()
-	hide_pickup_dialog()
 	update_objective_display()
 	get_tree().paused = true
 
@@ -74,6 +79,8 @@ func _on_player_lives_changed(lives: int) -> void:
 	if lives <= 0:
 		$CountdownTimer.stop()
 		$HUD/CountdownLabel.text = "0:00"
+		$GameOver/Overlay.show()
+		get_tree().paused = true
 
 
 func _on_material_collected(item_name: String) -> void:
@@ -92,18 +99,18 @@ func show_pickup_dialog(item: Area2D) -> void:
 	dialog_style.set_border_width_all(3)
 	$HUD/PickupDialog.add_theme_stylebox_override("panel", dialog_style)
 	$HUD/PickupDialog.visible = true
-	$HUD/PickupDialog/TitleLabel.text = "Coletar " + item.item_name + "?"
-	$HUD/PickupDialog/MaterialIdLabel.text = "ID: " + str(item.material_id)
-	$HUD/PickupDialog/DetailsLabel.text = (
-		"Material: " + item.item_name + "\n\n"
-		+ "Informacao cientifica: " + item.scientific_info + "\n\n"
-		+ "Uso na capsula: " + item.repair_info
-	)
+	$HUD/PickupDialog/TitleLabel.hide()
+	$HUD/PickupDialog/DetailsLabel.text = item.scientific_info
+	$HUD/PickupDialog/DetailsLabel.show()
+	$HUD/PickupDialog/IdBadge.hide()
+	$HUD/PickupDialog/MaterialIdLabel.hide()
+	get_tree().paused = true
 
 
 func hide_pickup_dialog() -> void:
 	pending_pickup = null
 	$HUD/PickupDialog.visible = false
+	get_tree().paused = false
 
 
 func _on_pickup_confirmed() -> void:
@@ -157,3 +164,13 @@ func _on_repair_confirmed() -> void:
 func _on_repair_canceled() -> void:
 	$RepairPrompt/Overlay.hide()
 	get_tree().paused = false
+
+
+func _on_game_over_restart_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/Main.tscn")
+
+
+func _on_game_over_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/Menu.tscn")

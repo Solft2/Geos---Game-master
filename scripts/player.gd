@@ -6,7 +6,7 @@ signal material_collected(item_name: String)
 signal lives_changed(lives: int)
 
 @export var speed: float = 220.0
-@export var jump_velocity: float = -380.0
+@export var jump_velocity: float = -416.3
 
 const MAX_LIVES: int = 5
 
